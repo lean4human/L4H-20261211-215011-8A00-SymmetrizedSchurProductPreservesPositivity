@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215011-8A00-SymmetrizedSchurProductPreservesPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which complex $C^*$-algebras $\\mathcal A$ have the following property in every matrix size? If $M=(m_{jk})$ and $N=(n_{jk})$ are positive matrices of the same size over $\\mathcal A$, their symmetrized Schur product $M\\circ N$ is positive. Its entries are\n$$\n(M\\circ N)_{jk}=\\tfrac12\\bigl(m_{jk}n_{jk}+n_{jk}m_{jk}\\bigr).\n$$\nWith the positivity condition below, the classification expressed by the Lean target is that every complex $C^*$-algebra has this property.",
+          "title": "Positivity of the symmetrized Schur product over C*-algebras",
+          "value": "The classification identifies the matrices tested by the chosen quadratic form with positive matrices over the center and gives closure in every matrix size."
+        },
+        "zh": {
+          "statement": "刻画所有具有下述性质的复 $C^*$ 代数 $\\mathcal A$。对任意矩阵阶数，若 $M=(m_{jk})$ 和 $N=(n_{jk})$ 是 $\\mathcal A$ 上同阶的正矩阵，则它们的对称 Schur 积 $M\\circ N$ 仍为正矩阵。其条目定义为\n$$\n(M\\circ N)_{jk}=\\tfrac12\\bigl(m_{jk}n_{jk}+n_{jk}m_{jk}\\bigr).\n$$\n按下述正性定义，Lean 目标表达的分类结论是所有复 $C^*$ 代数都具有这项性质。",
+          "title": "C* 代数上对称 Schur 积的正性",
+          "value": "该分类用代数中心上的正矩阵描述原二次型所定义的正矩阵，并得到每一矩阵阶数下的封闭性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "Section Two, page five, Question Two dot Six",
+        "path": "README.md",
+        "prior_credit": "K. Mahesh Krishna posed the classification question and proved the commutative unital case in Theorem Two dot Three. The classification uses the classical scalar Schur product theorem and the paper’s left-module quadratic form.",
+        "revision": "c1a6e737077a075dd15c0725a6a1a965821315af",
+        "sha256": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d"
+      },
+      "state": "preparing",
+      "target_digest": "63e3197c503b295df09fb4266d5f36a737294af453548e967a368fa845ab5082"
+    }
+  }
 }
