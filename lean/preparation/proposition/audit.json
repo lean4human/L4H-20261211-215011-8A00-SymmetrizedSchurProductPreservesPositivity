@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero adds a single empty matrix whose double sum is zero, with zero as the star-square witness.",
+      "clause": "algebra-and-size",
+      "conclusion": "The closure assertion applies to every algebra in this domain and every finite square size.",
+      "definitions": "The Mathlib nonunital complex C star algebra structure covers both unital and nonunital complex examples.",
+      "dependencies": "Only Mathlib’s algebra structure and the natural-number and finite-index types are needed for this clause.",
+      "hypotheses": "Question 2.6 and Definition 2.1 say C star algebra without imposing a unit or commutativity.",
+      "nonvacuity": "The complex numbers are an admissible algebra, with nonzero positive scalar identity matrices at positive sizes.",
+      "quantifiers": "The algebra and natural-number size are universally quantified before either input matrix is chosen.",
+      "scope_and_credit": "Krishna’s Question 2.6 on page 5 states the general domain. The unital setup on page 3 supplies matrix-algebra background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common size enforces the same row and column ranges, including the unique empty matrix at size zero.",
+      "clause": "two-positive-inputs",
+      "conclusion": "The two positive input assumptions imply positivity of their symmetrized entrywise product.",
+      "definitions": "Each function on two finite indices has one entry in the algebra for each ordered row and column pair.",
+      "dependencies": "The clause uses only the matrix function type and the positivity predicate defined earlier in the target.",
+      "hypotheses": "Two separate hypotheses apply the identical positive-matrix definition to the two inputs.",
+      "nonvacuity": "For positive size the scalar identity matrix can be taken as either input and the scalar zero matrix as the other.",
+      "quantifiers": "The universal quantifiers range independently over both matrices after the common algebra and size are fixed.",
+      "scope_and_credit": "This is the arbitrary matrix pair of Krishna’s Question 2.6, page 5. Conjecture 4.3 separately concerns an ordered cosine kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement is empty at size zero. At size one the single entry must equal its own star.",
+      "clause": "star-transpose",
+      "conclusion": "The output uses the same self-adjoint condition as the first conjunct in its positive-matrix predicate.",
+      "definitions": "The star operation is taken on the original entry and the opposite entry is read with the row and column exchanged.",
+      "dependencies": "The entrywise star and the swapped indices express the matrix involution described on page 3.",
+      "hypotheses": "This condition and the vector test are required for each positive input matrix.",
+      "nonvacuity": "The zero matrix and the scalar identity matrix both satisfy the required equality at every relevant index.",
+      "quantifiers": "The self-adjoint condition holds for each ordered pair of finite row and column indices.",
+      "scope_and_credit": "Krishna’s positivity paragraph on page 4 explicitly requires self-adjointness. Theorem 2.2 part two also records preservation of this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum and the sum for a zero test vector both have zero as a witness. A positive square root also lies in a nonunital algebra.",
+      "clause": "all-vectors-and-positive-cone",
+      "conclusion": "For each vector the output sum must equal a star square, which is exactly the frozen cone membership condition.",
+      "definitions": "Matrix action places the matrix entry before the column component. The inner product places the star of the row component last.",
+      "dependencies": "Pages 3 and 4 supply the inner product and positivity definitions. Page 7 displays the column action with matrix entries multiplying vector components on the left.",
+      "hypotheses": "The inner product must belong to the cone of star squares, in addition to the star-transpose test.",
+      "nonvacuity": "Over the complex numbers the quadratic sum of the identity matrix equals the sum of squared moduli for every vector.",
+      "quantifiers": "Every algebra-valued vector is tested. A positive-cone witness is chosen after the vector and may depend on it.",
+      "scope_and_credit": "The quadratic test is Krishna’s left-module convention. This audit uses that explicit ordered test in every occurrence of the positive-matrix predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is well-defined without an algebra unit because the factor one half acts by complex scalar multiplication.",
+      "clause": "averaged-product",
+      "conclusion": "These averaged entries form the exact matrix to which the conclusion’s positivity predicate applies.",
+      "definitions": "The complex scalar inverse of two acts on the sum of the two algebra products taken in opposite orders.",
+      "dependencies": "The implementation uses multiplication in the complex C star algebra and its complex scalar action.",
+      "hypotheses": "The two entries come from the two same-size inputs. Computing the average uses no extra commutation assumption.",
+      "nonvacuity": "On scalars the two multiplication orders agree and averaging gives the classical entrywise product.",
+      "quantifiers": "Each entry of the product is formed using the same pair of indices in both argument matrices.",
+      "scope_and_credit": "Definition 2.1 and Equation 2 on page 4 of Krishna’s preprint fix the coefficient and both multiplication orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion covers nonunital algebras. The empty case adds no constraint to the positive-size question.",
+      "clause": "positive-output-and-classification",
+      "conclusion": "The target encodes the universal affirmative statement. A proof would classify every complex C star algebra as satisfying the property.",
+      "definitions": "The output predicate repeats both the self-adjointness and positive-cone tests for the averaged entries.",
+      "dependencies": "The proposition uses the locally defined predicate and Mathlib structures. Literature cases serve as context for the source.",
+      "hypotheses": "The conclusion follows in the stated proposition under positivity of both inputs and the common algebra and size.",
+      "nonvacuity": "Classical scalar examples meet the hypotheses and the assertion also ranges over noncommutative algebras.",
+      "quantifiers": "The final predicate lies under all the outer algebra, size and matrix quantifiers.",
+      "scope_and_credit": "Krishna posed the general question in 2021. Theorem 2.3 treats the commutative unital case and Theorem 2.10 imposes additional commutation and algebra-type hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9d5fe092db867b5d2dd06735fbdf55af05c8fb577c9847f612c2bbc0e87e59c",
+  "repository": "lean4human/L4H-20261211-215011-8A00-SymmetrizedSchurProductPreservesPositivity",
+  "reviewer_operation": "site-review-aTuMvYSboGFfLk_OWPzUFMd2svvzROo_SNRqAnZkncE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen clauses jointly capture every input and every part of the conclusion of Krishna’s Question 2.6. Page 5 specifies the arbitrary algebra, two same-size positive matrices and the closure question. Pages 3 and 4 supply the left inner product, star transpose, positive cone test and definition of the symmetrized product. The page 7 display confirms the order of the matrix action on column vectors. The finite-index expansion and star-square witnesses preserve those requirements, and the zero-size case holds automatically. The universal affirmative target addresses the first sentence directly and, if proved, gives the full classification in the second sentence.",
+  "source_digest": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d",
+  "target_id": "proposition"
+}

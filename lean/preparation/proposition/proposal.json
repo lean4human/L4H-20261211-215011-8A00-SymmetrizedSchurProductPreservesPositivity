@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The algebra $\\mathcal A$ may be unital or nonunital. The size $n$ ranges over the natural numbers, with the condition vacuous for the empty matrix.",
+      "id": "algebra-and-size",
+      "lean_fragment": "∀ (A : Type*) [NonUnitalCStarAlgebra A] (n : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $M=(m_{jk})$ and $N=(n_{jk})$ are positive matrices of the same size over $\\mathcal A$,",
+      "id": "two-positive-inputs",
+      "lean_fragment": "∀ M N : Fin n → Fin n → A,\n      IsPositive M → IsPositive N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $M\\in M_n(\\mathcal A)$ is positive if $m_{jk}^*=m_{kj}$ for all indices and",
+      "id": "star-transpose",
+      "lean_fragment": "(∀ j k, star (M j k) = M k j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{j=1}^{n}\\sum_{k=1}^{n}m_{jk}v_kv_j^*\\in\\mathcal A_+\n\\qquad\\text{for every }v\\in\\mathcal A^n .\n$$\nHere $\\mathcal A_+=\\{b^*b:b\\in\\mathcal A\\}$ is the positive cone.",
+      "id": "all-vectors-and-positive-cone",
+      "lean_fragment": "∀ v : Fin n → A, ∃ b : A,\n          star b * b =\n            Finset.univ.sum (fun j : Fin n =>\n              Finset.univ.sum (fun k : Fin n => M j k * v k * star (v j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its entries are\n$$\n(M\\circ N)_{jk}=\\tfrac12\\bigl(m_{jk}n_{jk}+n_{jk}m_{jk}\\bigr).\n$$",
+      "id": "averaged-product",
+      "lean_fragment": "(fun j k => (2 : ℂ)⁻¹ • (M j k * N j k + N j k * M j k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the positivity condition below, the classification expressed by the Lean target is that every complex $C^*$-algebra has this property.",
+      "id": "positive-output-and-classification",
+      "lean_fragment": "IsPositive (fun j k => (2 : ℂ)⁻¹ • (M j k * N j k + N j k * M j k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1a6e737077a075dd15c0725a6a1a965821315af",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks whether every complex C star algebra, in every finite matrix size, is closed under the symmetrized Schur product of positive matrices. Positivity uses self-adjointness and the quadratic test defined by the left Hilbert module inner product. An affirmative answer gives the full classification of algebras asked for in the paper.",
+      "credit": "K. Mahesh Krishna posed Question Two dot Six and proved the commutative unital case in Theorem Two dot Three. Theorem Two dot Ten gives a further case with an additional joint commutation hypothesis. The classical scalar result is due to Issai Schur.",
+      "motivation": "The scalar Schur product theorem says that taking entrywise products preserves positivity. Krishna asks how far this property extends when matrix entries belong to a complex C star algebra and the two multiplication orders are averaged.",
+      "statement": "Which complex $C^*$-algebras $\\mathcal A$ have the following property in every matrix size? If $M=(m_{jk})$ and $N=(n_{jk})$ are positive matrices of the same size over $\\mathcal A$, their symmetrized Schur product $M\\circ N$ is positive. Its entries are\n$$\n(M\\circ N)_{jk}=\\tfrac12\\bigl(m_{jk}n_{jk}+n_{jk}m_{jk}\\bigr).\n$$\nWith the positivity condition below, the classification expressed by the Lean target is that every complex $C^*$-algebra has this property.",
+      "title": "Positivity of the symmetrized Schur product over C*-algebras"
+    },
+    "zh": {
+      "contribution": "Lean 目标询问，对任意复 C 星代数和每个有限矩阵阶数，两张同阶正矩阵的对称 Schur 积是否仍为正矩阵。正性采用星转置自伴条件与标准左 Hilbert 模内积给出的二次型检验。肯定回答给出原问所求的完整代数分类。",
+      "credit": "K. Mahesh Krishna 提出问题二点六，并在定理二点三证明交换含幺情形。定理二点十在额外的联合交换假设下给出另一种情形。经典标量结果归于 Issai Schur。",
+      "motivation": "经典 Schur 积定理说明标量正矩阵的逐项积保持正性。Krishna 将条目的两种乘法次序取平均，询问这项结论对复 C 星代数上的矩阵适用到什么范围。",
+      "statement": "刻画所有具有下述性质的复 $C^*$ 代数 $\\mathcal A$。对任意矩阵阶数，若 $M=(m_{jk})$ 和 $N=(n_{jk})$ 是 $\\mathcal A$ 上同阶的正矩阵，则它们的对称 Schur 积 $M\\circ N$ 仍为正矩阵。其条目定义为\n$$\n(M\\circ N)_{jk}=\\tfrac12\\bigl(m_{jk}n_{jk}+n_{jk}m_{jk}\\bigr).\n$$\n按下述正性定义，Lean 目标表达的分类结论是所有复 $C^*$ 代数都具有这项性质。",
+      "title": "C* 代数上对称 Schur 积的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215011-8A00-SymmetrizedSchurProductPreservesPositivity",
+  "review_scope": {
+    "boundary_cases": "Finite indices translate the paper’s indices by adding one. At size zero the only vector is empty, the double sum is zero and the witness zero proves membership in the cone. Size one is included and still requires the stated positivity test.",
+    "correspondence": {
+      "conclusion": "The matrix formed by averaging the two orders of multiplication entry by entry satisfies both conditions in that same positive-matrix predicate. The target asserts the universal affirmative answer to the question.",
+      "correspondence": "The target uses finite function indices, a star-square witness for membership in the positive cone and inverse-two complex scalar action for the average. The order of the factors in the quadratic sum follows the product of the matrix action and the page 3 inner product.",
+      "definitions": "Page 3 defines the left Hilbert module inner product. Page 4 defines the averaged entrywise product and the matrix positivity test. The two-sided averaging and the ordered factors in the quadratic sum are both explicit in the frozen statement.",
+      "hypotheses": "The two input matrices are over the same arbitrary complex algebra, have the same finite size and satisfy the same positive-matrix predicate. That predicate combines star-transpose symmetry and positive-cone membership for every algebra-valued test vector.",
+      "reviewer": "site-review-aTuMvYSboGFfLk_OWPzUFMd2svvzROo_SNRqAnZkncE",
+      "scope": "Question 2.6 expressly states the yes-or-no closure question. Affirming it gives the classification consisting of all complex C star algebras. A refutation would settle the universal closure question and leave the classification of the successful proper subclass open.",
+      "source_statement": "Question 2.6 on page 5 of Krishna’s 2021 arXiv version explicitly asks whether two positive matrices over an arbitrary C star algebra have a positive Schur product and restates that question as a classification."
+    },
+    "dependencies": "The target imports Mathlib for complex C star algebra structure, involution, scalar action and finite sums. It defines the specialized positivity test directly. The cited source definitions and the component order displayed on page 7 are sufficient to trace the statement.",
+    "domains": "The range is complex C star algebras with or without a unit and all finite square sizes. The question and Definition 2.1 use the general algebra wording. Page 3 introduces the matrix algebra background through the unital case.",
+    "nonvacuity": "The zero input matrix is positive over any such algebra. The scalar identity matrix over the complex numbers gives nonzero admissible inputs in each positive size, since its quadratic sum is a sum of squared moduli.",
+    "preparer": "site-publication-c1a6e737077a075dd15c0725a6a1a965821315af",
+    "reviewer": "site-review-aTuMvYSboGFfLk_OWPzUFMd2svvzROo_SNRqAnZkncE",
+    "source_sha256": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d",
+    "target_digest": "63e3197c503b295df09fb4266d5f36a737294af453548e967a368fa845ab5082"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "Section Two, page five, Question Two dot Six",
+    "path": "README.md",
+    "prior_credit": "K. Mahesh Krishna posed the classification question and proved the commutative unital case in Theorem Two dot Three. The classification uses the classical scalar Schur product theorem and the paper’s left-module quadratic form.",
+    "revision": "c1a6e737077a075dd15c0725a6a1a965821315af",
+    "sha256": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d"
+  },
+  "source_digest": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d",
+  "sources": {
+    "README.md": {
+      "sha256": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type*) [NonUnitalCStarAlgebra A] (n : ℕ),\n    let IsPositive : (Fin n → Fin n → A) → Prop := fun M =>\n      (∀ j k, star (M j k) = M k j) ∧\n        ∀ v : Fin n → A, ∃ b : A,\n          star b * b =\n            Finset.univ.sum (fun j : Fin n =>\n              Finset.univ.sum (fun k : Fin n => M j k * v k * star (v j)))\n    ∀ M N : Fin n → Fin n → A,\n      IsPositive M → IsPositive N →\n        IsPositive (fun j k => (2 : ℂ)⁻¹ • (M j k * N j k + N j k * M j k))\n",
+    "state": "preparing",
+    "target_digest": "63e3197c503b295df09fb4266d5f36a737294af453548e967a368fa845ab5082"
+  },
+  "target_id": "proposition"
+}
