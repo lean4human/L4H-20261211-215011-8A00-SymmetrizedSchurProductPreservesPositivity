@@ -24,6 +24,30 @@
           "value": "该分类用代数中心上的正矩阵描述原二次型所定义的正矩阵，并得到每一矩阵阶数下的封闭性。"
         }
       },
+      "review": {
+        "boundary_cases": "Finite indices translate the paper’s indices by adding one. At size zero the only vector is empty, the double sum is zero and the witness zero proves membership in the cone. Size one is included and still requires the stated positivity test.",
+        "correspondence": {
+          "conclusion": "The matrix formed by averaging the two orders of multiplication entry by entry satisfies both conditions in that same positive-matrix predicate. The target asserts the universal affirmative answer to the question.",
+          "correspondence": "The target uses finite function indices, a star-square witness for membership in the positive cone and inverse-two complex scalar action for the average. The order of the factors in the quadratic sum follows the product of the matrix action and the page 3 inner product.",
+          "definitions": "Page 3 defines the left Hilbert module inner product. Page 4 defines the averaged entrywise product and the matrix positivity test. The two-sided averaging and the ordered factors in the quadratic sum are both explicit in the frozen statement.",
+          "hypotheses": "The two input matrices are over the same arbitrary complex algebra, have the same finite size and satisfy the same positive-matrix predicate. That predicate combines star-transpose symmetry and positive-cone membership for every algebra-valued test vector.",
+          "reviewer": "site-review-aTuMvYSboGFfLk_OWPzUFMd2svvzROo_SNRqAnZkncE",
+          "scope": "Question 2.6 expressly states the yes-or-no closure question. Affirming it gives the classification consisting of all complex C star algebras. A refutation would settle the universal closure question and leave the classification of the successful proper subclass open.",
+          "source_statement": "Question 2.6 on page 5 of Krishna’s 2021 arXiv version explicitly asks whether two positive matrices over an arbitrary C star algebra have a positive Schur product and restates that question as a classification."
+        },
+        "dependencies": "The target imports Mathlib for complex C star algebra structure, involution, scalar action and finite sums. It defines the specialized positivity test directly. The cited source definitions and the component order displayed on page 7 are sufficient to trace the statement.",
+        "domains": "The range is complex C star algebras with or without a unit and all finite square sizes. The question and Definition 2.1 use the general algebra wording. Page 3 introduces the matrix algebra background through the unital case.",
+        "evidence": {
+          "audit_sha256": "8200955ec7b10f940202df67ea95abea742aa194157f0c9610525562a8c79546",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9d5fe092db867b5d2dd06735fbdf55af05c8fb577c9847f612c2bbc0e87e59c"
+        },
+        "nonvacuity": "The zero input matrix is positive over any such algebra. The scalar identity matrix over the complex numbers gives nonzero admissible inputs in each positive size, since its quadratic sum is a sum of squared moduli.",
+        "preparer": "site-publication-c1a6e737077a075dd15c0725a6a1a965821315af",
+        "reviewer": "site-review-aTuMvYSboGFfLk_OWPzUFMd2svvzROo_SNRqAnZkncE",
+        "source_sha256": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d",
+        "target_digest": "63e3197c503b295df09fb4266d5f36a737294af453548e967a368fa845ab5082"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "c1a6e737077a075dd15c0725a6a1a965821315af",
         "sha256": "7e7714c1f128099f4deb1d81ebcd13b1163af23cb85f06fb86a6506549db4b0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63e3197c503b295df09fb4266d5f36a737294af453548e967a368fa845ab5082"
     }
   }
